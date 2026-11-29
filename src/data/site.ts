@@ -21,8 +21,8 @@ export const site = {
   photo: "/ahammad-ali.webp",
   github: "https://github.com/copyright-bypass-ali",
   email: "c.ahammadali@gmail.com",
-  facebook: "https://www.facebook.com/c.ahammadali",
-  facebookHandle: "c.ahammadali",
+  facebook: "https://www.facebook.com/c.ahammadalii",
+  facebookHandle: "c.ahammadalii",
   githubHandle: "copyright-bypass-ali",
   whatsapp: [
     { label: "+880 1740-628910", number: "8801740628910" },

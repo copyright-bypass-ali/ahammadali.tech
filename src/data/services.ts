@@ -46,6 +46,6 @@ export const faqs = [
   },
   {
     q: "How do I contact Ahammad Ali?",
-    a: "WhatsApp is the fastest way: +880 1740-628910 or +880 1309-414191. You can also email c.ahammadali@gmail.com or message him on Facebook at facebook.com/c.ahammadali. His code is on GitHub at github.com/copyright-bypass-ali.",
+    a: "WhatsApp is the fastest way: +880 1740-628910 or +880 1309-414191. You can also email c.ahammadali@gmail.com or message him on Facebook at facebook.com/c.ahammadalii. His code is on GitHub at github.com/copyright-bypass-ali.",
   },
 ];
