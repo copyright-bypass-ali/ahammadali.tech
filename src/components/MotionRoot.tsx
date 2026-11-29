@@ -46,6 +46,7 @@ export function MotionRoot() {
       /* ---------- smooth scroll ---------- */
       const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -72 }, autoRaf: false });
       lenis.on("scroll", ScrollTrigger.update);
+      (window as unknown as { __lenis?: unknown }).__lenis = lenis;
       const tick = (t: number) => lenis.raf(t * 1000);
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
@@ -166,7 +167,7 @@ export function MotionRoot() {
               { rotateY: -14, scale: 0.88, opacity: 0.35 },
               { rotateY: 0, scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: panel, containerAnimation: move, start: "left right", end: "left 35%", scrub: true } },
             );
-            if (preview) gsap.fromTo(preview, { xPercent: 18 }, { xPercent: -6, ease: "none", scrollTrigger: { trigger: panel, containerAnimation: move, start: "left right", end: "right left", scrub: true } });
+            if (preview && !preview.querySelector(".reel-cover")) gsap.fromTo(preview, { xPercent: 18 }, { xPercent: -6, ease: "none", scrollTrigger: { trigger: panel, containerAnimation: move, start: "left right", end: "right left", scrub: true } });
             if (name) gsap.fromTo(name, { xPercent: 30, opacity: 0 }, { xPercent: 0, opacity: 1, ease: "power2.out", scrollTrigger: { trigger: panel, containerAnimation: move, start: "left 85%", end: "left 40%", scrub: true } });
           });
           return () => reel.classList.remove("is-motion");

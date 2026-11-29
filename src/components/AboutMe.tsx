@@ -1,6 +1,6 @@
+import Image from "next/image";
 import { site } from "@/data/site";
-import { LogoMark } from "./Logo";
-import { GalleryButton } from "./Gallery";
+
 
 const BUILDS = ["AI agents", "automation", "video engines", "desktop apps", "real products"];
 
@@ -44,11 +44,16 @@ export function AboutMe() {
                 ))}
               </g>
             </svg>
-            <div className="about-mark" data-depth="figure" aria-hidden="true">
-              <LogoMark className="about-logo text-text" animated title="aLi" />
-              <span className="about-spark about-spark-a" />
-              <span className="about-spark about-spark-b" />
-              <span className="about-spark about-spark-c" />
+            <div className="about-figure" data-depth="figure">
+              <Image
+                src="/ahammad-ali-cutout.webp"
+                alt="AHAMMAD ALI (aLi), independent developer and AI automation engineer from Bangladesh"
+                width={810}
+                height={1002}
+                sizes="(min-width: 1024px) 28rem, 90vw"
+                className="h-full w-full object-contain object-bottom"
+              />
+              <span className="about-scan" aria-hidden="true" />
             </div>
             <div className="orbit" aria-hidden="true">
               {["aLi", "Ali Bhai", "AHAMMAD ALI"].map((n, i) => (
@@ -104,8 +109,6 @@ export function AboutMe() {
               </div>
             ))}
           </dl>
-
-          <GalleryButton className="btn btn-ghost mt-8" label="See photos of me" />
         </div>
       </div>
     </section>

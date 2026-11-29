@@ -1,27 +1,36 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LogoMark } from "./Logo";
+import { ArrowUp } from "lucide-react";
+import { scrollToTop } from "@/lib/scrollTop";
 
-/** The aLi mark as a back-to-top button; it appears once you have scrolled past the hero. */
+/** Appears after 60% of the page is scrolled: an arrow inside a ring that fills with your progress. */
 export function BackToTop() {
   const [show, setShow] = useState(false);
+  const [pct, setPct] = useState(0);
   useEffect(() => {
-    const on = () => setShow(window.scrollY > window.innerHeight * 0.9);
+    const on = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? window.scrollY / max : 0;
+      setPct(p);
+      setShow(p > 0.6);
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+    };
   }, []);
+  const C = 2 * Math.PI * 22;
   return (
-    <button
-      type="button"
-      className={`totop ${show ? "is-on" : ""}`}
-      onClick={() => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-      aria-label="Back to top"
-      tabIndex={show ? 0 : -1}
-      data-cursor="Top"
-    >
-      <LogoMark className="h-5 w-auto text-text" animated title="Back to top" />
+    <button type="button" className={`totop ${show ? "is-on" : ""}`} onClick={scrollToTop} aria-label="Back to top" tabIndex={show ? 0 : -1} data-cursor="Top">
+      <svg className="totop-ring" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" className="totop-track" />
+        <circle cx="24" cy="24" r="22" className="totop-fill" strokeDasharray={C} strokeDashoffset={C * (1 - pct)} />
+      </svg>
+      <ArrowUp size={18} className="totop-arrow" aria-hidden="true" />
     </button>
   );
 }

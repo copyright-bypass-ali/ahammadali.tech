@@ -13,7 +13,6 @@ import { services } from "@/data/services";
 import { ScrollFX } from "@/components/ScrollFX";
 import { MotionRoot } from "@/components/MotionRoot";
 import { IntroCard } from "@/components/IntroCard";
-import { Gallery } from "@/components/Gallery";
 import { BackToTop } from "@/components/BackToTop";
 
 export const metadata: Metadata = {
@@ -164,7 +163,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <Gallery />
         <BackToTop />
         <RevealObserver />
         <ScrollFX />
