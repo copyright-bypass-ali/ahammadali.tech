@@ -2,6 +2,8 @@
   "name": "ahammadali-tech",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  // wrangler runs this before every deploy, so `npx wrangler deploy` alone builds and ships the site
+  "build": { "command": "npm run build" },
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
