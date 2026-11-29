@@ -8,7 +8,7 @@ Live: https://ahammadali.tech
 
 - Next.js 16 (App Router, static export) + React 19 + TypeScript
 - Tailwind CSS 4, Lucide icons, self-hosted fonts (Space Grotesk, Inter, IBM Plex Mono)
-- Hosted free on Cloudflare Workers static assets (`wrangler.jsonc`, `worker.js` redirects `www` to the main domain)
+- Hosted free on Cloudflare Workers static assets (Worker `ahammadali-tech`, `wrangler.jsonc`, `worker.js` redirects `www` to the main domain)
 
 ## Edit content
 
