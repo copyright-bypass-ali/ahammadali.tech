@@ -7,7 +7,7 @@ export const site = {
   title: "Ahammad Ali (aLi) — AI Agent Developer & Automation Engineer, Bangladesh",
   shortTitle: "Ahammad Ali — aLi",
   description:
-    "Ahammad Ali, known as aLi or Ali Bhai, is an independent AI agent developer and automation engineer from Bangladesh. He builds multi-agent AI systems, automation, desktop apps, video engines and full-stack products.",
+    "Ahammad Ali, known as aLi or Ali Bhai, is an independent AI agent developer and automation engineer from Bangladesh. He builds multi-agent AI systems, YouTube and video automation, desktop apps and full-stack products.",
   nicknames: ["aLi", "Ali", "aLi Bhai", "Ali Bhai", "Ahammad Ali Bhai"],
   roles: [
     "Independent Developer",
@@ -20,6 +20,9 @@ export const site = {
   motto: "Think beyond the limitations. Build the system. Make it work.",
   photo: "/ahammad-ali.webp",
   github: "https://github.com/copyright-bypass-ali",
+  email: "c.ahammadali@gmail.com",
+  facebook: "https://www.facebook.com/c.ahammadali",
+  facebookHandle: "c.ahammadali",
   githubHandle: "copyright-bypass-ali",
   whatsapp: [
     { label: "+880 1740-628910", number: "8801740628910" },

@@ -38,6 +38,35 @@ export const categories: ProjectCategory[] = [
 
 export const projects: Project[] = [
   {
+    slug: "tweak",
+    name: "Tweak",
+    kind: "YouTube automation system, my largest project",
+    categories: ["Video automation", "Agentic AI", "Desktop apps"],
+    status: "In development",
+    summary:
+      "My largest project: a YouTube automation system built on a multi-agent architecture, run from one central control panel.",
+    vision:
+      "The repetitive work of running YouTube channels is split between several AI agents that delegate to each other, while the person keeps control from a single dashboard. Tweak is a project in active development, not a finished commercial product.",
+    capabilities: [
+      "Multiple AI agents working together",
+      "Automated YouTube workflows",
+      "Task delegation between agents",
+      "Intelligent execution",
+      "Centralised control panel",
+    ],
+    stack: ["Electron", "Node.js", "JavaScript", "AI integrations"],
+    flow: {
+      title: "Control flow",
+      steps: [
+        { label: "Control panel", detail: "The person sets up channel workflows and watches progress in one place." },
+        { label: "Coordinator", detail: "Splits a workflow into tasks and delegates them." },
+        { label: "Worker agents", detail: "Each agent executes its part of the YouTube workflow." },
+        { label: "Report", detail: "Status and results return to the control panel." },
+      ],
+    },
+    note: "In development. Not a finished commercial product.",
+  },
+  {
     slug: "agenticos",
     name: "AgenticOS",
     kind: "Multi-agent AI operating system",
@@ -102,36 +131,6 @@ export const projects: Project[] = [
         { label: "Done", detail: "The result and what changed are reported back in the app." },
       ],
     },
-  },
-  {
-    slug: "tweak",
-    name: "Tweak",
-    kind: "Facebook automation with an agentic core",
-    categories: ["Agentic AI", "Desktop apps"],
-    status: "In development",
-    summary:
-      "An Electron-based Facebook automation system built on a multi-agent architecture, controlled from one central interface.",
-    vision:
-      "Repetitive page and content work is split between several agents that delegate to each other, while the person keeps control from a single dashboard. Tweak is a project in active development, not a finished commercial product.",
-    capabilities: [
-      "Multiple AI agents working together",
-      "Automated Facebook workflows",
-      "Task delegation",
-      "Intelligent execution",
-      "Agent-based collaboration",
-      "Centralised control interface",
-    ],
-    stack: ["Electron", "Node.js", "JavaScript", "AI integrations"],
-    flow: {
-      title: "Control flow",
-      steps: [
-        { label: "Control panel", detail: "The person sets up workflows and watches progress in one place." },
-        { label: "Coordinator", detail: "Splits a workflow into tasks and delegates them." },
-        { label: "Worker agents", detail: "Each agent executes its part of the Facebook workflow." },
-        { label: "Report", detail: "Status and results return to the control panel." },
-      ],
-    },
-    note: "In development. Not a finished commercial product.",
   },
   {
     slug: "flyt-studio",

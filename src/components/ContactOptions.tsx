@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Check, Copy, Phone } from "lucide-react";
 import { site } from "@/data/site";
-import { GitHubIcon, WhatsAppIcon } from "./BrandIcons";
+import { FacebookIcon, GitHubIcon, WhatsAppIcon } from "./BrandIcons";
+import { Mail } from "lucide-react";
 
 export function ContactOptions() {
   const [copied, setCopied] = useState<string | null>(null);
@@ -66,17 +67,41 @@ export function ContactOptions() {
         </div>
       ))}
       <a
+        href={`mailto:${site.email}`}
+        className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-line-2"
+      >
+        <div className="min-w-0">
+          <p className="text-[0.8rem] text-text-3">Email</p>
+          <p className="mt-1 truncate font-display text-xl tracking-tight text-text">{site.email}</p>
+        </div>
+        <Mail className="h-6 w-6 shrink-0 text-text-2 transition-colors group-hover:text-text" aria-hidden="true" />
+      </a>
+      <div className="grid gap-3 sm:grid-cols-2">
+      <a
+        href={site.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-line-2"
+      >
+        <div className="min-w-0">
+          <p className="text-[0.8rem] text-text-3">Facebook</p>
+          <p className="mt-1 truncate font-display text-xl tracking-tight text-text">{site.facebookHandle}</p>
+        </div>
+        <FacebookIcon className="h-6 w-6 shrink-0 text-text-2 transition-colors group-hover:text-text" />
+      </a>
+      <a
         href={site.github}
         target="_blank"
         rel="noopener noreferrer"
         className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-line-2"
       >
-        <div>
+        <div className="min-w-0">
           <p className="text-[0.8rem] text-text-3">GitHub</p>
-          <p className="mt-1 font-display text-xl tracking-tight text-text">@{site.githubHandle}</p>
+          <p className="mt-1 truncate font-display text-xl tracking-tight text-text">@{site.githubHandle}</p>
         </div>
-        <GitHubIcon className="h-6 w-6 text-text-2 transition-colors group-hover:text-text" />
+        <GitHubIcon className="h-6 w-6 shrink-0 text-text-2 transition-colors group-hover:text-text" />
       </a>
+      </div>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { nav, site } from "@/data/site";
 import { projects } from "@/data/projects";
 import { LogoMark } from "./Logo";
-import { GitHubIcon } from "./BrandIcons";
+import { FacebookIcon, GitHubIcon } from "./BrandIcons";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -22,6 +22,17 @@ export function Footer() {
             className="mt-5 inline-flex items-center gap-2 text-[0.9rem] text-text-2 hover:text-text"
           >
             <GitHubIcon className="h-4 w-4" /> github.com/{site.githubHandle}
+          </a>
+          <a
+            href={site.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 flex items-center gap-2 text-[0.9rem] text-text-2 hover:text-text"
+          >
+            <FacebookIcon className="h-4 w-4" /> facebook.com/{site.facebookHandle}
+          </a>
+          <a href={`mailto:${site.email}`} className="mt-2 flex items-center gap-2 text-[0.9rem] text-text-2 hover:text-text">
+            <span className="grid h-4 w-4 place-items-center" aria-hidden="true">@</span> {site.email}
           </a>
         </div>
         <nav aria-label="Footer">

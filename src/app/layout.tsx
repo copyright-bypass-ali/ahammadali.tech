@@ -35,6 +35,8 @@ export const metadata: Metadata = {
     "full-stack developer Bangladesh",
     "AgenticOS",
     "OWNPAY",
+    "Tweak YouTube automation",
+    "YouTube automation developer",
     "Ollama",
     "Electron developer",
     "Remotion FFmpeg video automation",
@@ -90,7 +92,8 @@ const personLd = {
       description: site.description,
       address: { "@type": "PostalAddress", addressCountry: "BD" },
       nationality: { "@type": "Country", name: "Bangladesh" },
-      sameAs: [site.github],
+      sameAs: [site.github, site.facebook],
+      email: `mailto:${site.email}`,
       makesOffer: {
         "@type": "OfferCatalog",
         name: "What Ahammad Ali builds",

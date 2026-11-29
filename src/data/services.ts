@@ -34,7 +34,7 @@ export const faqs = [
   },
   {
     q: "What does aLi work on?",
-    a: "His main projects are AgenticOS, a multi-agent AI operating system; aLi's Agent, a desktop AI teammate; FLYT Studio and CrazyScaleShorts for automated video; Tweak for Facebook automation; self-hosted AI infrastructure; and OWNPAY, an EMI phone-lock system for phone shops in Bangladesh.",
+    a: "His largest project is Tweak, a YouTube automation system. His other projects are AgenticOS, a multi-agent AI operating system; aLi's Agent, a desktop AI teammate; FLYT Studio and CrazyScaleShorts for automated video; self-hosted AI infrastructure; and OWNPAY, an EMI phone-lock system for phone shops in Bangladesh.",
   },
   {
     q: "Can Ali Bhai build an AI agent or automation for my business?",
@@ -46,6 +46,6 @@ export const faqs = [
   },
   {
     q: "How do I contact Ahammad Ali?",
-    a: "WhatsApp is the fastest way: +880 1740-628910 or +880 1309-414191. His code is on GitHub at github.com/copyright-bypass-ali.",
+    a: "WhatsApp is the fastest way: +880 1740-628910 or +880 1309-414191. You can also email c.ahammadali@gmail.com or message him on Facebook at facebook.com/c.ahammadali. His code is on GitHub at github.com/copyright-bypass-ali.",
   },
 ];
