@@ -25,6 +25,8 @@ export type Project = {
   /** Ordered flow shown as the architecture diagram on the case-study page. */
   flow: { title: string; steps: FlowStep[] };
   link?: { href: string; label: string };
+  /** A concept design image (mock-up, not a screenshot of a shipped product). */
+  cover?: { src: string; width: number; height: number; alt: string };
   note?: string;
 };
 
@@ -39,6 +41,7 @@ export const categories: ProjectCategory[] = [
 export const projects: Project[] = [
   {
     slug: "tweak",
+    cover: { src: "/concepts/tweak.webp", width: 1254, height: 1254, alt: "Tweak brand concept: the T logo, app icons and desktop, mobile and browser mock-ups" },
     name: "Tweak",
     kind: "Faceless YouTube automation, my largest project",
     categories: ["Video automation", "Agentic AI", "Desktop apps"],
@@ -142,6 +145,7 @@ export const projects: Project[] = [
   },
   {
     slug: "flyt-studio",
+    cover: { src: "/concepts/flyt-studio.webp", width: 1280, height: 853, alt: "FLYT Studio dashboard concept with research, content pipeline and quick actions panels" },
     name: "FLYT Studio",
     kind: "AI-powered video production",
     categories: ["Video automation", "Desktop apps"],
@@ -174,6 +178,7 @@ export const projects: Project[] = [
   },
   {
     slug: "crazyscaleshorts",
+    cover: { src: "/concepts/crazyscaleshorts.webp", width: 1280, height: 853, alt: "Stickman Engine character sheet: aLi and the channel cast with expressions and action poses" },
     name: "CrazyScaleShorts",
     kind: "Automated video engineering",
     categories: ["Video automation"],
@@ -234,6 +239,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ownpay",
+    cover: { src: "/concepts/ownpay.webp", width: 1280, height: 853, alt: "OWNPAY lock screen concepts in ten visual styles, in Bangla, for a locked financed phone" },
     name: "OWNPAY",
     kind: "EMI phone-lock system for phone shops",
     categories: ["Products"],

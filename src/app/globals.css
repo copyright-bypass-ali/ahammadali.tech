@@ -930,3 +930,97 @@ html.motion [data-marks]:not(.in) mark.hl { background-size: 0% 0.38em; }
 .cs-act:hover { background: #ffb36b; color: #1a0e02; border-color: #ffb36b; }
 @media (max-width: 420px) { .cs-v { font-size: 1rem; } .cs-acts .cs-act:nth-child(2) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cs-live { animation: none; } .frame-img img { transform: none; } }
+
+/* =====================================================================
+   aLi mark: the red dot of the i
+   ===================================================================== */
+:root { --brand-red: #ff3d3d; }
+[data-theme="light"] { --brand-red: #e0262b; }
+.logo-dot { fill: var(--brand-red); transform-box: fill-box; transform-origin: center; }
+.logo-ring { fill: none; stroke: var(--brand-red); stroke-width: 0.8; transform-box: fill-box; transform-origin: center; opacity: 0; }
+
+/* header mark: fly in on load, then a heartbeat every few seconds, and a hop on hover */
+.logo-anim .logo-dot { animation: dot-fly 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both, dot-beat 7s ease-in-out 3s infinite; }
+.logo-anim .logo-ring { animation: ring-pulse 7s ease-out 3s infinite; }
+html:not(.seen-intro) .logo-anim .logo-dot { animation-delay: 2.1s, 5s; }
+html:not(.seen-intro) .logo-anim .logo-ring { animation-delay: 5s; }
+a:hover .logo-anim .logo-dot, a:focus-visible .logo-anim .logo-dot { animation: dot-hop 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+@keyframes dot-fly {
+  0% { transform: translate(-260%, -320%) scale(0) rotate(-180deg); opacity: 0; }
+  45% { transform: translate(80%, -160%) scale(2.6) rotate(20deg); opacity: 1; }
+  70% { transform: translate(0, 18%) scale(0.85) rotate(0deg); }
+  85% { transform: translate(0, -12%) scale(1.12); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes dot-beat {
+  0%, 86%, 100% { transform: none; }
+  90% { transform: translateY(-55%) scale(1.5); }
+  94% { transform: translateY(8%) scale(0.9); }
+}
+@keyframes ring-pulse {
+  0%, 89% { transform: scale(1); opacity: 0; }
+  90% { opacity: 0.9; }
+  100% { transform: scale(3.4); opacity: 0; }
+}
+@keyframes dot-hop {
+  0% { transform: none; opacity: 1; }
+  35% { transform: translateY(-160%) scale(2.2); opacity: 0; }
+  36% { transform: translate(-300%, -200%) scale(0.4); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* ---------- first-visit title card ---------- */
+.intro-card { display: none; }
+html.js:not(.seen-intro) .intro-card {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #05070b;
+  pointer-events: none;
+  animation: intro-out 0.55s ease 1.75s forwards;
+}
+.intro-stage { position: relative; }
+.intro-mark { width: clamp(9rem, 26vw, 15rem); height: auto; color: #ede8df; overflow: visible; }
+.intro-mark g { animation: intro-letters 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.intro-mark .logo-dot { fill: #ff3d3d; animation: intro-dot 1.75s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes intro-letters { from { opacity: 0; transform: translateY(14%); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes intro-dot {
+  0% { transform: translate(-900%, -600%) scale(0.2) rotate(-200deg); opacity: 0; }
+  30% { transform: translate(-200%, -260%) scale(1.8) rotate(-40deg); opacity: 1; }
+  48% { transform: translate(0, 12%) scale(0.9) rotate(0deg); }
+  58% { transform: translate(0, -8%) scale(1.1); }
+  66% { transform: none; }
+  100% { transform: scale(150); }
+}
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+/* the hero waits for the title card */
+html.js:not(.seen-intro) .hero .word,
+html.js:not(.seen-intro) .hero .intro-fade { animation-delay: calc(var(--d, 0s) + 1.6s); }
+html.js:not(.seen-intro) .hero .letterbox { animation-delay: 1.75s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-anim .logo-dot, .logo-anim .logo-ring, a:hover .logo-anim .logo-dot { animation: none; }
+  .intro-card { display: none !important; }
+}
+
+/* concept design images */
+.reel-cover { position: relative; width: 100%; height: 100%; min-height: 12rem; overflow: hidden; border-radius: 1rem; border: 1px solid var(--line); }
+.reel-cover img { transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.reel-card:hover .reel-cover img { transform: scale(1.04); }
+.reel:not(.is-motion) .reel-cover { aspect-ratio: 16 / 10; }
+.concept-tag {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(5, 7, 11, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  font: 500 0.7rem var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ede8df;
+}

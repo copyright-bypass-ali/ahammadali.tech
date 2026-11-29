@@ -12,6 +12,7 @@ import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import { ScrollFX } from "@/components/ScrollFX";
 import { MotionRoot } from "@/components/MotionRoot";
+import { IntroCard } from "@/components/IntroCard";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -76,7 +77,7 @@ export const viewport: Viewport = {
 };
 
 // Runs before paint: picks the saved theme (dark by default) and enables reveal animations.
-const boot = `(()=>{try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}document.documentElement.classList.add('js')})()`;
+const boot = `(()=>{try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}document.documentElement.classList.add('js');try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('seen-intro')}else{sessionStorage.setItem('intro','1')}}catch(e){document.documentElement.classList.add('seen-intro')}})()`;
 
 const personLd = {
   "@context": "https://schema.org",
@@ -153,6 +154,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-dvh overflow-x-clip">
         <div className="grain" aria-hidden="true" />
+        <IntroCard />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

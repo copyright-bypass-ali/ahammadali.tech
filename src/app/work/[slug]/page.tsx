@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { TweakPipeline } from "@/components/TweakPipeline";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -130,6 +131,17 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </section>
         </div>
 
+        {p.cover && (
+          <figure className="border-t border-line py-16">
+            <div className="relative overflow-hidden rounded-2xl border border-line">
+              <Image src={p.cover.src} alt={p.cover.alt} width={p.cover.width} height={p.cover.height} sizes="(min-width: 1200px) 72rem, 100vw" className="h-auto w-full" priority />
+              <span className="concept-tag">Concept design</span>
+            </div>
+            <figcaption className="mt-3 text-[0.88rem] text-text-3">
+              Concept design for {p.name}. A visual direction, not a screenshot of a finished product.
+            </figcaption>
+          </figure>
+        )}
         {p.slug === "tweak" && (
           <section aria-label="Tweak production loop, animated" className="border-t border-line py-16">
             <TweakPipeline id="case-tp" />

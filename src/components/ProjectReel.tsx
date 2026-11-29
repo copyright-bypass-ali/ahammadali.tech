@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import { StatusBadge } from "./StatusBadge";
@@ -25,7 +26,14 @@ export function ProjectReel() {
               </div>
 
               <div className="reel-preview" data-reel-preview>
-                <FlowPreview steps={p.flow.steps} id={p.slug} />
+                {p.cover ? (
+                  <div className="reel-cover">
+                    <Image src={p.cover.src} alt={p.cover.alt} width={p.cover.width} height={p.cover.height} sizes="(min-width: 900px) 60vw, 92vw" className="h-full w-full object-cover" />
+                    <span className="concept-tag">Concept design</span>
+                  </div>
+                ) : (
+                  <FlowPreview steps={p.flow.steps} id={p.slug} />
+                )}
               </div>
 
               <div className="mt-auto grid shrink-0 gap-4 md:grid-cols-[1fr_auto] md:items-end">

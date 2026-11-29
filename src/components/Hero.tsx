@@ -13,9 +13,6 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="hero relative isolate min-h-[100svh] overflow-hidden">
       <HeroScene />
       <div className="hero-shade pointer-events-none absolute inset-0 -z-0" aria-hidden="true" />
-      <div className="hero-figure" aria-hidden="true" data-hero-figure>
-        <Image src="/ahammad-ali-cutout.webp" alt="" width={810} height={1002} priority sizes="40vw" className="h-full w-auto" />
-      </div>
       <div className="letterbox letterbox-top" aria-hidden="true" />
       <div className="letterbox letterbox-bottom" aria-hidden="true" />
 
