@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Clock, Copy, Mail, Phone } from "lucide-react";
 import { site } from "@/data/site";
 import { FacebookIcon, GitHubIcon, WhatsAppIcon } from "./BrandIcons";
 
@@ -88,7 +88,7 @@ export function ContactStudio() {
           <div>
             <dt>Local time</dt>
             <dd>
-              <span className="cs-live" aria-hidden="true" />
+              <Clock size={15} className="text-text-3" aria-hidden="true" />
               {time ?? "--:--"} <span className="text-text-3">in Bangladesh</span>
             </dd>
           </div>
