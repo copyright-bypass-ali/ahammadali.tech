@@ -30,7 +30,11 @@ const layers = [
 export function AgentStack() {
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_18rem]">
-      <ol className="grid gap-2" aria-label="Layers of an agentic system">
+      <div className="relative">
+      <svg data-draw className="rail-svg pointer-events-none absolute -left-5 top-0 hidden h-full w-3 lg:block" viewBox="0 0 12 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 0 V100" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <ol className="grid gap-2" aria-label="Layers of an agentic system" data-rise>
         {layers.map((l, i) => (
           <li key={l.name} className="grid gap-3 rounded-xl border border-line bg-panel p-4 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-6 sm:p-5">
             <div className="flex items-center gap-3">
@@ -48,6 +52,7 @@ export function AgentStack() {
           </li>
         ))}
       </ol>
+      </div>
       {/* shared memory spans every layer */}
       <div className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-accent/60 bg-[color-mix(in_srgb,var(--accent)_9%,var(--panel))] p-5">
         <div>

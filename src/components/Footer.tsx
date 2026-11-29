@@ -50,7 +50,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="container-x" aria-hidden="true">
-        <LogoMark className="endcard-mark wipe h-auto w-full" />
+        <LogoMark className="endcard-mark mx-auto block h-auto w-full max-w-3xl pt-10" />
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-wrap items-center justify-between gap-3 py-6 text-[0.82rem] text-text-3">

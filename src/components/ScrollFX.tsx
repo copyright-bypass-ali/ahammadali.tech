@@ -4,7 +4,6 @@ import { useEffect } from "react";
 
 /**
  * One scroll loop for the scroll-linked effects:
- *  [data-marquee]  moves sideways as it crosses the viewport
  *  [data-words]    sets --p (0..1) so each word lights up in turn
  *  [data-parallax] drifts vertically by its data-parallax factor
  * With reduced motion every effect is shown in its finished state.
@@ -12,7 +11,6 @@ import { useEffect } from "react";
 export function ScrollFX() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const marquees = Array.from(document.querySelectorAll<HTMLElement>("[data-marquee]"));
     const words = Array.from(document.querySelectorAll<HTMLElement>("[data-words]"));
     const para = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
 
@@ -25,13 +23,6 @@ export function ScrollFX() {
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
-      for (const m of marquees) {
-        const r = m.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) continue;
-        const p = (vh - r.top) / (vh + r.height); // 0..1 while visible
-        const dir = m.dataset.marquee === "rev" ? 1 : -1;
-        m.style.transform = `translate3d(${dir * p * 28}%,0,0)`;
-      }
       for (const w of words) {
         const r = w.getBoundingClientRect();
         const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));

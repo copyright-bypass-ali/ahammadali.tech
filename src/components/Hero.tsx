@@ -16,7 +16,7 @@ export function Hero() {
       <div className="letterbox letterbox-top" aria-hidden="true" />
       <div className="letterbox letterbox-bottom" aria-hidden="true" />
 
-      <div className="container-x relative z-10 flex min-h-[100svh] flex-col justify-end pb-14 pt-28 sm:pb-16 lg:pb-20">
+      <div className="hero-content container-x relative z-10 flex min-h-[100svh] flex-col justify-end pb-14 pt-28 sm:pb-16 lg:pb-20">
         <div className="max-w-[46rem]">
           <h1 id="hero-title">
             <span className="intro-fade flex items-center gap-3 text-[0.95rem] text-text-2" style={{ ["--d" as string]: "0.35s" }}>

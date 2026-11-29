@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import { ScrollFX } from "@/components/ScrollFX";
+import { MotionRoot } from "@/components/MotionRoot";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -157,6 +158,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <RevealObserver />
         <ScrollFX />
+        <MotionRoot />
       </body>
     </html>
   );
