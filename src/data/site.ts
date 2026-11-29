@@ -4,10 +4,11 @@ export const site = {
   url: "https://ahammadali.tech",
   name: "Ahammad Ali",
   brand: "aLi",
-  title: "Ahammad Ali (aLi) — Independent Developer & AI Automation Engineer",
+  title: "Ahammad Ali (aLi) — AI Agent Developer & Automation Engineer, Bangladesh",
   shortTitle: "Ahammad Ali — aLi",
   description:
-    "Ahammad Ali (aLi) is an independent developer from Bangladesh building AI agents, multi-agent systems, automation pipelines, desktop apps and full-stack products.",
+    "Ahammad Ali, known as aLi or Ali Bhai, is an independent AI agent developer and automation engineer from Bangladesh. He builds multi-agent AI systems, automation, desktop apps, video engines and full-stack products.",
+  nicknames: ["aLi", "Ali", "aLi Bhai", "Ali Bhai", "Ahammad Ali Bhai"],
   roles: [
     "Independent Developer",
     "AI Automation Engineer",

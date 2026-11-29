@@ -7,7 +7,7 @@ import { GitHubIcon } from "./BrandIcons";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-line">
+    <footer className="overflow-hidden border-t border-line">
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <LogoMark className="h-9 w-auto text-text" />
@@ -48,6 +48,9 @@ export function Footer() {
             ))}
           </ul>
         </nav>
+      </div>
+      <div className="container-x" aria-hidden="true">
+        <LogoMark className="endcard-mark wipe h-auto w-full" />
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-wrap items-center justify-between gap-3 py-6 text-[0.82rem] text-text-3">

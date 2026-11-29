@@ -8,6 +8,23 @@ import { StatusBadge } from "./StatusBadge";
 
 type Filter = "All" | ProjectCategory;
 
+// Card leans toward the pointer and a spotlight follows it. Skipped for touch and reduced motion.
+function onTiltMove(e: React.PointerEvent<HTMLAnchorElement>) {
+  if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  const y = (e.clientY - r.top) / r.height;
+  el.style.setProperty("--ry", `${(x - 0.5) * 5}deg`);
+  el.style.setProperty("--rx", `${(0.5 - y) * 5}deg`);
+  el.style.setProperty("--mx", `${x * 100}%`);
+  el.style.setProperty("--my", `${y * 100}%`);
+}
+function onTiltLeave(e: React.PointerEvent<HTMLAnchorElement>) {
+  e.currentTarget.style.setProperty("--rx", "0deg");
+  e.currentTarget.style.setProperty("--ry", "0deg");
+}
+
 export function ProjectGrid() {
   const [filter, setFilter] = useState<Filter>("All");
   const filters: Filter[] = ["All", ...categories];
@@ -52,7 +69,9 @@ export function ProjectGrid() {
             <li key={p.slug} className={feature ? "md:col-span-2" : ""}>
               <Link
                 href={`/work/${p.slug}/`}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel p-6 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-line-2 sm:p-7"
+                onPointerMove={onTiltMove}
+                onPointerLeave={onTiltLeave}
+                className="tilt group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel p-6 hover:border-line-2 sm:p-7"
               >
                 <span
                   aria-hidden="true"

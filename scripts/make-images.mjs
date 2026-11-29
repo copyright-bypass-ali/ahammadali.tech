@@ -22,26 +22,28 @@ for (const [name, size] of [["apple-touch-icon.png", 180], ["icon-192.png", 192]
 const mark = svg.replace(/<rect width="64"[^>]*\/>/, "").replace('viewBox="0 0 64 64"', 'viewBox="6 16 52 32"');
 await page.setViewportSize({ width: 1200, height: 630 });
 await page.setContent(`<!doctype html><html><head><style>
-@font-face{font-family:SG;src:url(${font("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2")})}
+@font-face{font-family:SG;src:url(${font("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2")})}
 @font-face{font-family:IN;src:url(${font("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")})}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#070912;color:#eceef6;font-family:IN;position:relative;overflow:hidden}
-.grid{position:absolute;inset:0;background-image:linear-gradient(#1d2439 1px,transparent 1px),linear-gradient(90deg,#1d2439 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 75% 30%,#000 10%,transparent 70%);opacity:.6}
-.glow{position:absolute;right:-120px;top:-180px;width:620px;height:620px;border-radius:50%;background:rgba(123,107,255,.28);filter:blur(120px)}
+body{width:1200px;height:630px;background:#05070b;color:#ede8df;font-family:IN;position:relative;overflow:hidden}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#151b26 1px,transparent 1px),linear-gradient(90deg,#151b26 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 75% 30%,#000 10%,transparent 70%);opacity:.6}
+.glow{position:absolute;right:-120px;top:-180px;width:620px;height:620px;border-radius:50%;background:rgba(255,166,87,.22);filter:blur(120px)}
+.cool{position:absolute;right:220px;top:120px;width:420px;height:420px;border-radius:50%;background:rgba(77,134,255,.16);filter:blur(120px)}
+.bar{position:absolute;left:0;right:0;height:26px;background:#000}
 .wrap{position:absolute;inset:72px 80px;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:center;gap:22px}
 .top svg{height:46px;width:auto}
 .name{font-family:SG;font-weight:600;letter-spacing:.18em;font-size:20px}
-h1{font-family:SG;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.045em;max-width:900px}
-h1 i{display:inline-block;width:16px;height:16px;background:#7b6bff;border-radius:3px;margin-left:6px}
-.bottom{display:flex;align-items:center;justify-content:space-between;color:#a7adc2;font-size:24px}
+h1{font-family:SG;font-weight:700;font-size:92px;line-height:.92;letter-spacing:-.04em;max-width:900px}
+h1 i{display:inline-block;width:16px;height:16px;background:#ffb36b;border-radius:3px;margin-left:6px}
+.bottom{display:flex;align-items:center;justify-content:space-between;color:#aaa59c;font-size:24px}
 .who{display:flex;align-items:center;gap:16px}
-.who img{width:56px;height:56px;border-radius:50%;border:1px solid #2a3350}
-.dom{font-family:SG;color:#eceef6}
-</style></head><body><div class="grid"></div><div class="glow"></div><div class="wrap">
+.who img{width:56px;height:56px;border-radius:50%;border:1px solid #283142}
+.dom{font-family:SG;color:#ffb36b}
+</style></head><body><div class="grid"></div><div class="glow"></div><div class="cool"></div><div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div><div class="wrap">
 <div class="top">${mark}<span class="name">AHAMMAD ALI</span></div>
 <h1>Building Intelligent Systems for What's Next<i></i></h1>
-<div class="bottom"><div class="who"><img src="${photo}"><span>Independent developer and AI automation engineer, Bangladesh</span></div><span class="dom">ahammadali.tech</span></div>
+<div class="bottom"><div class="who"><img src="${photo}"><span>AI agent developer and automation engineer, Bangladesh</span></div><span class="dom">ahammadali.tech</span></div>
 </div></body></html>`);
 await page.waitForTimeout(400);
 await page.screenshot({ path: `${root}/public/og.png` });

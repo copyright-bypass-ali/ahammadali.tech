@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/bricolage-grotesque/opsz.css";
 import "@fontsource-variable/inter";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
@@ -9,6 +9,8 @@ import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { projects } from "@/data/projects";
+import { services } from "@/data/services";
+import { ScrollFX } from "@/components/ScrollFX";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -20,10 +22,15 @@ export const metadata: Metadata = {
   keywords: [
     "Ahammad Ali",
     "aLi",
+    "Ali Bhai",
+    "aLi Bhai",
     "Ahammad Ali developer",
+    "AI agent developer",
+    "AI agent developer Bangladesh",
     "AI automation engineer Bangladesh",
     "agentic AI developer",
     "multi-agent systems",
+    "AI developer Bangladesh",
     "full-stack developer Bangladesh",
     "AgenticOS",
     "OWNPAY",
@@ -39,7 +46,7 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     locale: "en_US",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Ahammad Ali (aLi) — Building intelligent systems for what's next" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Ahammad Ali (aLi), AI agent developer and automation engineer from Bangladesh" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -58,8 +65,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#070912" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f6fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#05070b" },
+    { media: "(prefers-color-scheme: light)", color: "#f3efe7" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -75,16 +82,26 @@ const personLd = {
       "@type": "Person",
       "@id": `${site.url}/#person`,
       name: "Ahammad Ali",
-      alternateName: ["aLi", "AHAMMAD ALI"],
+      alternateName: [...site.nicknames, "AHAMMAD ALI"],
       url: site.url,
       image: `${site.url}/ahammad-ali.webp`,
-      jobTitle: "Independent Developer and AI Automation Engineer",
+      jobTitle: "AI Agent Developer and Automation Engineer",
       description: site.description,
       address: { "@type": "PostalAddress", addressCountry: "BD" },
       nationality: { "@type": "Country", name: "Bangladesh" },
       sameAs: [site.github],
+      makesOffer: {
+        "@type": "OfferCatalog",
+        name: "What Ahammad Ali builds",
+        itemListElement: services.map((sv) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: sv.title, description: sv.text },
+        })),
+      },
       knowsAbout: [
         "Artificial intelligence",
+        "AI agents",
+        "Agentic AI",
         "Multi-agent systems",
         "AI automation",
         "Python",
@@ -131,6 +148,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={personLd} />
       </head>
       <body className="min-h-dvh overflow-x-clip">
+        <div className="grain" aria-hidden="true" />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
@@ -138,6 +156,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <RevealObserver />
+        <ScrollFX />
       </body>
     </html>
   );
