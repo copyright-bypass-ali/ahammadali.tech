@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Ahammad Ali — aLi",
+    name: "AHAMMAD ALI — aLi",
     short_name: "aLi",
     description: "Independent developer and AI automation engineer from Bangladesh.",
     start_url: "/",

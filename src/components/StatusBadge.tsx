@@ -1,6 +1,7 @@
 import type { ProjectStatus } from "@/data/projects";
 
 const colour: Record<ProjectStatus, string> = {
+  Built: "var(--ok)",
   "Live pilot": "var(--ok)",
   "In development": "var(--accent)",
   Experimental: "var(--signal)",

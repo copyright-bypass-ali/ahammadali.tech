@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { projects } from "@/data/projects";
+import { featuredProjects as projects } from "@/data/projects";
 import { StatusBadge } from "./StatusBadge";
 import { FlowPreview } from "./FlowPreview";
 

@@ -13,20 +13,23 @@ import { services } from "@/data/services";
 import { ScrollFX } from "@/components/ScrollFX";
 import { MotionRoot } from "@/components/MotionRoot";
 import { IntroCard } from "@/components/IntroCard";
+import { Gallery } from "@/components/Gallery";
+import { BackToTop } from "@/components/BackToTop";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: "%s | Ahammad Ali (aLi)" },
+  title: { default: site.title, template: "%s | AHAMMAD ALI (aLi)" },
   description: site.description,
-  applicationName: "Ahammad Ali",
+  applicationName: "AHAMMAD ALI",
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   keywords: [
+    "AHAMMAD ALI",
     "Ahammad Ali",
     "aLi",
     "Ali Bhai",
     "aLi Bhai",
-    "Ahammad Ali developer",
+    "AHAMMAD ALI developer",
     "AI agent developer",
     "AI agent developer Bangladesh",
     "AI automation engineer Bangladesh",
@@ -46,11 +49,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: site.url,
-    siteName: "Ahammad Ali — aLi",
+    siteName: "AHAMMAD ALI — aLi",
     title: site.title,
     description: site.description,
     locale: "en_US",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Ahammad Ali (aLi), AI agent developer and automation engineer from Bangladesh" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "AHAMMAD ALI (aLi), AI agent developer and automation engineer from Bangladesh" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -85,8 +88,8 @@ const personLd = {
     {
       "@type": "Person",
       "@id": `${site.url}/#person`,
-      name: "Ahammad Ali",
-      alternateName: [...site.nicknames, "AHAMMAD ALI"],
+      name: "AHAMMAD ALI",
+      alternateName: [...site.nicknames, "Ahammad Ali"],
       url: site.url,
       image: `${site.url}/ahammad-ali.webp`,
       jobTitle: "AI Agent Developer and Automation Engineer",
@@ -97,7 +100,7 @@ const personLd = {
       email: `mailto:${site.email}`,
       makesOffer: {
         "@type": "OfferCatalog",
-        name: "What Ahammad Ali builds",
+        name: "What AHAMMAD ALI builds",
         itemListElement: services.map((sv) => ({
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: sv.title, description: sv.text },
@@ -128,13 +131,13 @@ const personLd = {
       "@type": "WebSite",
       "@id": `${site.url}/#website`,
       url: site.url,
-      name: "Ahammad Ali — aLi",
+      name: "AHAMMAD ALI — aLi",
       inLanguage: "en",
       publisher: { "@id": `${site.url}/#person` },
     },
     {
       "@type": "ItemList",
-      name: "Projects by Ahammad Ali",
+      name: "Projects by AHAMMAD ALI",
       itemListElement: projects.map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
@@ -161,6 +164,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Gallery />
+        <BackToTop />
         <RevealObserver />
         <ScrollFX />
         <MotionRoot />

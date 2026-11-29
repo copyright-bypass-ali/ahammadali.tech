@@ -10,7 +10,7 @@ import { AboutMe } from "@/components/AboutMe";
 import { TweakPipeline } from "@/components/TweakPipeline";
 import { AgentStack } from "@/components/AgentStack";
 import { ContactStudio } from "@/components/ContactStudio";
-import { PhotoStrip } from "@/components/PhotoStrip";
+import { BuiltGrid } from "@/components/BuiltGrid";
 import { ScrollWords } from "@/components/ScrollWords";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -101,8 +101,6 @@ export default function Home() {
 
       <AboutMe />
 
-      <PhotoStrip />
-
       <Manifesto />
 
       {/* ---------------- Expertise ---------------- */}
@@ -128,6 +126,19 @@ export default function Home() {
         </div>
         <div className="mt-10">
           <ProjectReel />
+        </div>
+      </section>
+
+      {/* ---------------- Built and finished ---------------- */}
+      <section aria-labelledby="built" data-curtain className="border-t border-line py-24 sm:py-32">
+        <div className="container-x">
+          <SectionHead id="built" title="Built and finished">
+            Ten more projects I have finished: downloaders, a WhatsApp sender, an Android AI app, desktop tools, a brand
+            and a free ebook. Pictures are concept designs; open any card for the details.
+          </SectionHead>
+          <div className="mt-12">
+            <BuiltGrid />
+          </div>
         </div>
       </section>
 
@@ -192,7 +203,7 @@ export default function Home() {
                 <ScrollWords text="“I believe the next generation of software won’t just respond to commands. It will understand goals, coordinate intelligence, and execute meaningful work.”" />
               </p>
             </blockquote>
-            <figcaption className="mt-6 text-text-3">Ahammad Ali</figcaption>
+            <figcaption className="mt-6 text-text-3">AHAMMAD ALI</figcaption>
           </figure>
         </div>
       </section>

@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { nav } from "@/data/site";
 import { Wordmark } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
+import { GalleryButton } from "./Gallery";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -38,7 +39,7 @@ export function Header() {
       }`}
     >
       <div className="container-x flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label="Ahammad Ali, home" className="rounded-md" onClick={() => setOpen(false)}>
+        <Link href="/" aria-label="AHAMMAD ALI, home" className="rounded-md" onClick={() => setOpen(false)}>
           <Wordmark />
         </Link>
 
@@ -58,6 +59,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <GalleryButton className="gallery-pill inline-flex" labelClass="hidden md:inline" />
           <ThemeToggle />
           <Link href="/#contact" className="btn btn-primary hidden h-10 px-4 text-[0.88rem] sm:inline-flex">
             Let&apos;s connect
@@ -95,7 +97,10 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <Link href="/#contact" onClick={() => setOpen(false)} className="btn btn-primary mt-8 w-full justify-center">
+          <span onClick={() => setOpen(false)}>
+            <GalleryButton className="btn btn-ghost mt-8 w-full justify-center" label="Open photo gallery" />
+          </span>
+          <Link href="/#contact" onClick={() => setOpen(false)} className="btn btn-primary mt-3 w-full justify-center">
             Let&apos;s connect
           </Link>
         </nav>

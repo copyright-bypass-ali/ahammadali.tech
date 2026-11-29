@@ -29,8 +29,8 @@ export const services = [
 
 export const faqs = [
   {
-    q: "Who is Ahammad Ali (aLi)?",
-    a: "Ahammad Ali, known as aLi or Ali Bhai, is an independent developer from Bangladesh. He builds AI agents, multi-agent systems, automation tools, desktop apps and full-stack products, and runs this site at ahammadali.tech.",
+    q: "Who is AHAMMAD ALI (aLi)?",
+    a: "AHAMMAD ALI, known as aLi or Ali Bhai, is an independent developer from Bangladesh. He builds AI agents, multi-agent systems, automation tools, desktop apps and full-stack products, and runs this site at ahammadali.tech.",
   },
   {
     q: "What does aLi work on?",
@@ -41,11 +41,11 @@ export const faqs = [
     a: "Yes, you can ask. Describe the work you want automated or the agent you need on WhatsApp, and Ali will tell you what is possible and how he would build it.",
   },
   {
-    q: "Which technologies does Ahammad Ali use?",
+    q: "Which technologies does AHAMMAD ALI use?",
     a: "Python, TypeScript, JavaScript, Node.js, React, Next.js and FastAPI; Ollama, OpenCode and Codex for AI work; Electron for desktop apps; Remotion and FFmpeg for video; and Linux, Docker, PostgreSQL and Redis for infrastructure.",
   },
   {
-    q: "How do I contact Ahammad Ali?",
+    q: "How do I contact AHAMMAD ALI?",
     a: "WhatsApp is the fastest way: +880 1740-628910 or +880 1309-414191. You can also email c.ahammadali@gmail.com or message him on Facebook at facebook.com/c.ahammadalii. His code is on GitHub at github.com/copyright-bypass-ali.",
   },
 ];

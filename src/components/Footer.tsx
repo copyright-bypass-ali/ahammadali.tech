@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="overflow-hidden border-t border-line">
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <LogoMark className="h-9 w-auto text-text" />
+          <LogoMark className="h-9 w-auto text-text" animated />
           <p className="mt-5 font-display text-[0.8rem] font-semibold tracking-[0.18em] text-text">AHAMMAD ALI</p>
           <p className="mt-2 max-w-xs text-[0.92rem] leading-6 text-text-2">
             Independent developer. AI automation engineer. Systems builder. {site.tagline}
@@ -61,11 +61,11 @@ export function Footer() {
         </nav>
       </div>
       <div className="container-x" aria-hidden="true">
-        <LogoMark className="endcard-mark mx-auto block h-auto w-full max-w-3xl pt-10" />
+        <LogoMark className="endcard-mark mx-auto block h-auto w-full max-w-3xl pt-10" animated />
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-wrap items-center justify-between gap-3 py-6 text-[0.82rem] text-text-3">
-          <p>© {year} Ahammad Ali. Built and run from {site.location}.</p>
+          <p>© {year} AHAMMAD ALI. Built and run from {site.location}.</p>
           <p>{site.motto}</p>
         </div>
       </div>

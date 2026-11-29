@@ -6,9 +6,11 @@ export type ProjectCategory =
   | "Desktop apps"
   | "Video automation"
   | "Infrastructure"
-  | "Products";
+  | "Products"
+  | "Web apps"
+  | "Mobile apps";
 
-export type ProjectStatus = "Live pilot" | "In development" | "Experimental" | "Exploring";
+export type ProjectStatus = "Built" | "Live pilot" | "In development" | "Experimental" | "Exploring";
 
 export type FlowStep = { label: string; detail: string };
 
@@ -28,6 +30,8 @@ export type Project = {
   /** A concept design image (mock-up, not a screenshot of a shipped product). */
   cover?: { src: string; width: number; height: number; alt: string };
   note?: string;
+  /** Featured projects run in the home-page reel; the rest appear in the "Built" grid. */
+  featured?: boolean;
 };
 
 export const categories: ProjectCategory[] = [
@@ -36,11 +40,14 @@ export const categories: ProjectCategory[] = [
   "Video automation",
   "Infrastructure",
   "Products",
+  "Web apps",
+  "Mobile apps",
 ];
 
 export const projects: Project[] = [
   {
     slug: "tweak",
+    featured: true,
     cover: { src: "/concepts/tweak.webp", width: 1254, height: 1254, alt: "Tweak brand concept: the T logo, app icons and desktop, mobile and browser mock-ups" },
     name: "Tweak",
     kind: "Faceless YouTube automation, my largest project",
@@ -79,6 +86,7 @@ export const projects: Project[] = [
   },
   {
     slug: "agenticos",
+    featured: true,
     name: "AgenticOS",
     kind: "Multi-agent AI operating system",
     categories: ["Agentic AI", "Infrastructure"],
@@ -112,6 +120,7 @@ export const projects: Project[] = [
   },
   {
     slug: "alis-agent",
+    featured: true,
     name: "aLi's Agent",
     kind: "AI desktop teammate",
     categories: ["Agentic AI", "Desktop apps"],
@@ -145,6 +154,7 @@ export const projects: Project[] = [
   },
   {
     slug: "flyt-studio",
+    featured: true,
     cover: { src: "/concepts/flyt-studio.webp", width: 1280, height: 853, alt: "FLYT Studio dashboard concept with research, content pipeline and quick actions panels" },
     name: "FLYT Studio",
     kind: "AI-powered video production",
@@ -178,6 +188,7 @@ export const projects: Project[] = [
   },
   {
     slug: "crazyscaleshorts",
+    featured: true,
     cover: { src: "/concepts/crazyscaleshorts.webp", width: 1280, height: 853, alt: "Stickman Engine character sheet: aLi and the channel cast with expressions and action poses" },
     name: "CrazyScaleShorts",
     kind: "Automated video engineering",
@@ -210,6 +221,7 @@ export const projects: Project[] = [
   },
   {
     slug: "local-ai-infrastructure",
+    featured: true,
     name: "Local AI Infrastructure",
     kind: "Self-hosted artificial intelligence",
     categories: ["Infrastructure", "Agentic AI"],
@@ -239,6 +251,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ownpay",
+    featured: true,
     cover: { src: "/concepts/ownpay.webp", width: 1280, height: 853, alt: "OWNPAY lock screen concepts in ten visual styles, in Bangla, for a locked financed phone" },
     name: "OWNPAY",
     kind: "EMI phone-lock system for phone shops",
@@ -268,6 +281,235 @@ export const projects: Project[] = [
     },
     link: { href: "https://ownpay.ahammadali.tech", label: "Visit ownpay.ahammadali.tech" },
   },
+  {
+    slug: "vidgrab",
+    cover: { src: "/concepts/vidgrab.webp", width: 1280, height: 853, alt: "VidDown concept: paste a video link, download it, and see your downloads with quality and format" },
+    name: "VidGrab / VidDown",
+    kind: "Video downloader website",
+    categories: ["Web apps", "Video automation"],
+    status: "Built",
+    summary: "A website where you paste a video link from YouTube, TikTok, Instagram, Facebook or X and download it in the quality you choose.",
+    vision: "Downloading a video should take one paste and one click, with no software to install. VidGrab (also built under the name VidDown) keeps it that simple: paste the link, pick the quality and format, and the file is ready. A downloads list shows what finished, and a cookies file can be added for videos that need a signed-in session.",
+    capabilities: [
+      "Paste a link and download in one click",
+      "Choose quality and format before downloading",
+      "Works from the browser on phone and computer",
+      "Downloads list with the status of each file",
+      "Cookies file upload for private or age-restricted videos",
+    ],
+    stack: [],
+    flow: {
+      title: "How a download works",
+      steps: [
+        { label: "Paste", detail: "The visitor pastes a video link." },
+        { label: "Read", detail: "The site reads the video and lists the qualities and formats it has." },
+        { label: "Choose", detail: "The visitor picks a quality and format." },
+        { label: "Download", detail: "The file is prepared and downloaded." },
+      ],
+    },
+  },
+  {
+    slug: "yt-downloader",
+    cover: { src: "/concepts/yt-downloader.webp", width: 1280, height: 853, alt: "YT Downloader concept in dark and light themes with a download queue and format and quality options" },
+    name: "YT Downloader",
+    kind: "Desktop YouTube downloader",
+    categories: ["Desktop apps", "Video automation"],
+    status: "Built",
+    summary: "A desktop app that downloads YouTube videos through a queue, with the format and quality chosen for each one, in a dark or light theme.",
+    vision: "A calm desktop tool for people who save a lot of videos: add links to a queue, set the format and quality once, and let the app work through the list while showing the progress of each download.",
+    capabilities: ["Download queue with progress for each video", "Format and quality options", "History of finished downloads", "Dark and light themes"],
+    stack: [],
+    flow: {
+      title: "How it works",
+      steps: [
+        { label: "Add", detail: "Paste one or more YouTube links." },
+        { label: "Set", detail: "Choose the format and quality." },
+        { label: "Queue", detail: "The app downloads the list one by one and shows progress." },
+        { label: "Done", detail: "Finished files are saved and listed in the history." },
+      ],
+    },
+  },
+  {
+    slug: "wa-sender",
+    cover: { src: "/concepts/wa-sender.webp", width: 1280, height: 853, alt: "WA Sender SaaS concept showing all dashboard pages: messages, campaigns, contacts, templates, analytics and settings" },
+    name: "WA Sender",
+    kind: "WhatsApp messaging dashboard (SaaS)",
+    categories: ["Web apps", "Products"],
+    status: "Built",
+    summary: "A web dashboard for sending WhatsApp messages: single messages, bulk campaigns from a CSV file, contacts, templates and a log of every message.",
+    vision: "Small businesses talk to their customers on WhatsApp. WA Sender puts that in one dashboard: keep contacts, write reusable templates, send one message or a whole campaign, and check the log to see what was delivered and what failed.",
+    capabilities: [
+      "Send a single message to a phone number",
+      "Bulk campaigns from an uploaded CSV file",
+      "Contacts and message templates",
+      "Message log with the status of every message",
+      "Analytics, API keys and plan pages",
+    ],
+    stack: [],
+    flow: {
+      title: "How a campaign runs",
+      steps: [
+        { label: "Contacts", detail: "Upload a CSV or add contacts by hand." },
+        { label: "Template", detail: "Write the message once, with fields for names." },
+        { label: "Send", detail: "Start the campaign or send a single message." },
+        { label: "Log", detail: "Each message shows as delivered, pending or failed." },
+      ],
+    },
+  },
+  {
+    slug: "xpathpro",
+    cover: { src: "/concepts/xpathpro.webp", width: 1254, height: 1254, alt: "XPathPro Element Capture Studio brand sheet with logo, colours, typography and buttons" },
+    name: "XPathPro",
+    kind: "Element capture studio for test automation",
+    categories: ["Desktop apps"],
+    status: "Built",
+    summary: "Element Capture Studio: pick an element on a web page and get selectors you can paste into Selenium, Playwright or Cypress scripts.",
+    vision: "Writing automation scripts starts with finding the right element. XPathPro turns that into a click: capture an element, see its XPath and CSS selectors, and copy the one you need into your test or scraper.",
+    capabilities: ["Capture an element by clicking it", "XPath and CSS selectors for the captured element", "Copy-ready output for Selenium, Playwright and Cypress", "Own brand system: logo, colours and type"],
+    stack: [],
+    flow: {
+      title: "How it works",
+      steps: [
+        { label: "Open", detail: "Open the page you want to automate." },
+        { label: "Capture", detail: "Click the element you need." },
+        { label: "Select", detail: "Compare the selectors it offers." },
+        { label: "Copy", detail: "Paste the selector into your script." },
+      ],
+    },
+  },
+  {
+    slug: "nxtai",
+    cover: { src: "/concepts/nxtai.webp", width: 1280, height: 853, alt: "NxtAI brand sheet: logo variations, icon sizes, app icons, favicons and colour palette" },
+    name: "NxtAI",
+    kind: "AI trading-intelligence brand",
+    categories: ["Products"],
+    status: "Built",
+    summary: "The brand and product direction for NxtAI, an AI-powered trading intelligence idea: logo system, app icons, favicons and colour palette.",
+    vision: "NxtAI is an idea for using AI to help people read trading markets. The finished part is the identity: a full logo system in horizontal, stacked and icon forms, every app and browser icon size, and a dark palette built around the chart mark.",
+    capabilities: ["Logo in horizontal, stacked, icon-only, monochrome and white versions", "Favicon and app icon sets in every common size", "Colour palette and exported file formats"],
+    stack: [],
+    flow: {
+      title: "What was made",
+      steps: [
+        { label: "Mark", detail: "A chart-line logo mark with the N." },
+        { label: "Lock-ups", detail: "Horizontal, stacked and icon-only versions." },
+        { label: "Icons", detail: "Favicons and app icons from 16px up." },
+        { label: "Palette", detail: "The brand colours and export files." },
+      ],
+    },
+    note: "A brand and product idea. Nothing here is trading advice, and no trading results are claimed.",
+  },
+  {
+    slug: "ali-ai",
+    cover: { src: "/concepts/ali-ai.webp", width: 1280, height: 853, alt: "aLi AI Android app screens: splash, setup connection, main chat and error screen" },
+    name: "aLi AI",
+    kind: "Android AI chat app",
+    categories: ["Mobile apps", "Agentic AI"],
+    status: "Built",
+    summary: "My own Android AI assistant app. It connects to a self-hosted AI server called Odysseus and gives me a clean chat on my phone.",
+    vision: "I wanted my own assistant on my phone that talks to my own AI server instead of a paid cloud app. aLi AI is a Kotlin app: you enter the server address once, it connects, and you chat. If the server can't be reached it says so clearly and lets you retry or change the setup.",
+    capabilities: [
+      "Chat with a self-hosted AI server",
+      "Setup screen for the server address, port and user",
+      "Connection status with retry and manual setup",
+      "Animated splash and loading states",
+    ],
+    stack: ["Kotlin", "Android", "MVVM", "Retrofit", "Coroutines", "Material 3", "Lottie"],
+    flow: {
+      title: "How the app connects",
+      steps: [
+        { label: "Setup", detail: "Enter the address of the Odysseus server." },
+        { label: "Connect", detail: "The app checks the server and shows the result." },
+        { label: "Chat", detail: "Messages go to the server and answers come back to the chat." },
+        { label: "Recover", detail: "If the connection drops, retry or change the setup." },
+      ],
+    },
+  },
+  {
+    slug: "ai-grammar-fixer",
+    cover: { src: "/concepts/ai-grammar-fixer.webp", width: 1280, height: 853, alt: "AI Grammar Fixer for Windows: select text, press Ctrl+Space, and the fixed text replaces it" },
+    name: "AI Grammar Fixer",
+    kind: "Windows writing tool, runs locally",
+    categories: ["Desktop apps", "Agentic AI"],
+    status: "Built",
+    summary: "Select text in any Windows app, press Ctrl+Space, and the corrected text replaces it. It uses a local AI model, so your writing stays on your computer.",
+    vision: "Fixing a sentence shouldn't mean copying it into a website. AI Grammar Fixer sits in the background on Windows: select text anywhere, press the shortcut, and a local model returns the corrected version in place. Other actions, like making text more formal or translating it, work the same way.",
+    capabilities: ["Works in any app through a keyboard shortcut", "Runs with a local model server", "Fix grammar, rewrite, change tone or translate", "Settings for the model and the shortcut"],
+    stack: ["Windows", "Local LLM"],
+    flow: {
+      title: "How it works",
+      steps: [
+        { label: "Select", detail: "Select text in any app." },
+        { label: "Shortcut", detail: "Press Ctrl+Space." },
+        { label: "Fix", detail: "The local model corrects the text." },
+        { label: "Replace", detail: "The fixed text replaces the selection." },
+      ],
+    },
+  },
+  {
+    slug: "ai-lifeos",
+    cover: { src: "/concepts/ai-lifeos.webp", width: 1280, height: 853, alt: "AI LifeOS ebook cover: Free AI System, a 7-day productivity accelerator by aLi" },
+    name: "AI LifeOS",
+    kind: "Free 7-day productivity ebook",
+    categories: ["Products"],
+    status: "Built",
+    summary: "A free ebook by aLi: a 7-day plan for using AI to organise your work and daily life.",
+    vision: "Most people try AI once and stop. AI LifeOS is a short, practical 7-day plan that sets up a simple personal system with AI, one day at a time, and it is free to read.",
+    capabilities: ["A 7-day step-by-step plan", "Practical AI routines for work and daily life", "Free to read"],
+    stack: [],
+    flow: {
+      title: "How the book is laid out",
+      steps: [
+        { label: "Start", detail: "Why a personal AI system helps." },
+        { label: "Seven days", detail: "One small setup step each day." },
+        { label: "Keep going", detail: "Turning the routine into a habit." },
+      ],
+    },
+  },
+  {
+    slug: "opencode-pa",
+    cover: { src: "/concepts/opencode-pa.webp", width: 1280, height: 853, alt: "OpenCode PA dashboard concept with tasks, agents, memory, task flow and a live event stream" },
+    name: "OpenCode PA",
+    kind: "Personal assistant agent on OpenCode",
+    categories: ["Agentic AI"],
+    status: "Built",
+    summary: "A personal assistant built on OpenCode, with a dashboard for its tasks, agents, memory and a live stream of what it is doing.",
+    vision: "A personal assistant should show its work. OpenCode PA runs agents on top of OpenCode and puts everything in one dashboard: the current tasks, which agent is on each, what it remembers, the steps of each task and a live event stream.",
+    capabilities: ["Task list with status", "Agents that take tasks", "Memory and knowledge view", "Task execution flow", "Live event stream"],
+    stack: ["OpenCode"],
+    flow: {
+      title: "How a task moves",
+      steps: [
+        { label: "Ask", detail: "A task is given to the assistant." },
+        { label: "Assign", detail: "An agent takes the task." },
+        { label: "Work", detail: "Each step appears in the live event stream." },
+        { label: "Remember", detail: "Useful results are saved to memory." },
+      ],
+    },
+  },
+  {
+    slug: "coinstiks",
+    name: "Coinstiks",
+    kind: "Character system for a finance channel",
+    categories: ["Video automation"],
+    status: "Built",
+    summary: "The 2.5D character system for Coinstiks, a finance video channel: characters with expressions, mouth shapes for lip-sync, and poses ready for animation.",
+    vision: "A finance channel needs a cast that can explain things on screen. Coinstiks is that system: each character is built in layers with a set of expressions, mouth shapes for syncing to the voice and poses, so videos can be animated from the script.",
+    capabilities: ["Layered 2.5D characters", "Expression sets", "Mouth shapes for lip-sync", "Poses for scenes"],
+    stack: [],
+    flow: {
+      title: "How a character is used",
+      steps: [
+        { label: "Script", detail: "The episode is written and voiced." },
+        { label: "Pose", detail: "Each scene picks a pose and an expression." },
+        { label: "Lip-sync", detail: "Mouth shapes follow the voice." },
+        { label: "Render", detail: "The animated scene goes into the video." },
+      ],
+    },
+  },
 ];
+
+export const featuredProjects = projects.filter((p) => p.featured);
+export const builtProjects = projects.filter((p) => !p.featured);
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

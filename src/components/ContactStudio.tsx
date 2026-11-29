@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Clock, Copy, Mail, Phone } from "lucide-react";
 import { site } from "@/data/site";
 import { FacebookIcon, GitHubIcon, WhatsAppIcon } from "./BrandIcons";
+import { LogoMark } from "./Logo";
 
 const KINDS = ["AI agent", "Automation", "Video engine", "Desktop app", "Web product", "Something else"];
 
@@ -101,12 +101,13 @@ export function ContactStudio() {
 
       {/* ---------- portrait card with every channel ---------- */}
       <div className="cs-card" data-contact-card>
-        <div className="cs-photo" aria-hidden="true">
-          <Image src="/photos/ali-night-wide.webp" alt="" width={754} height={764} sizes="(min-width: 1024px) 34rem, 100vw" className="h-full w-full object-cover" />
+        <div className="cs-art" aria-hidden="true">
+          <span className="cs-grid" />
+          <LogoMark className="cs-mark" animated title="aLi" />
         </div>
         <div className="cs-card-inner">
           <div className="cs-id">
-            <p className="font-display text-[1.6rem] font-semibold leading-none tracking-tight text-text">Ahammad Ali</p>
+            <p className="font-display text-[1.6rem] font-semibold leading-none tracking-tight text-text">AHAMMAD ALI</p>
             <p className="mt-2 text-[0.85rem] text-text-2">aLi · AI agent developer · Bangladesh</p>
           </div>
 

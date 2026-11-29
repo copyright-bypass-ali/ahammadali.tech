@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title,
     description: p.summary,
     alternates: { canonical: `/work/${p.slug}/` },
-    openGraph: { title: `${title} | Ahammad Ali`, description: p.summary, url: `/work/${p.slug}/`, type: "article" },
-    twitter: { title: `${title} | Ahammad Ali`, description: p.summary },
+    openGraph: { title: `${title} | AHAMMAD ALI`, description: p.summary, url: `/work/${p.slug}/`, type: "article" },
+    twitter: { title: `${title} | AHAMMAD ALI`, description: p.summary },
   };
 }
 
@@ -95,7 +95,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             </div>
             <div className="flex items-start justify-between gap-4">
               <dt className="text-text-3">Built by</dt>
-              <dd className="text-right text-text">Ahammad Ali</dd>
+              <dd className="text-right text-text">AHAMMAD ALI</dd>
             </div>
             {p.link && (
               <div className="border-t border-line pt-4">
@@ -165,6 +165,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </ol>
         </section>
 
+        {p.stack.length > 0 && (
         <section aria-labelledby="stack" className="border-t border-line py-16">
           <h2 id="stack" className="t-h3 text-2xl text-text">
             Technology
@@ -177,6 +178,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             ))}
           </ul>
         </section>
+        )}
 
         <nav aria-label="Next project" className="border-t border-line py-14">
           <Link href={`/work/${next.slug}/`} className="group flex flex-wrap items-end justify-between gap-6">
