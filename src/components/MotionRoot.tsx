@@ -293,6 +293,25 @@ export function MotionRoot() {
         const heroFig = document.querySelector("[data-hero-figure] img");
         if (heroFig && hero) gsap.to(heroFig, { yPercent: -10, scale: 1.06, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
 
+        /* ---------- film strip: drift + frames open ---------- */
+        document.querySelectorAll<HTMLElement>("[data-strip]").forEach((rail) => {
+          const track = rail.firstElementChild as HTMLElement | null;
+          if (!track) return;
+          const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+          gsap.fromTo(track, { x: () => dist() * 0.15 }, { x: () => -dist() * 0.85, ease: "none", scrollTrigger: { trigger: rail, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
+          rail.querySelectorAll<HTMLElement>("[data-frame]").forEach((f, i) => {
+            gsap.fromTo(f.querySelector(".frame-img"), { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, delay: i * 0.12, ease: "expo.inOut", scrollTrigger: { trigger: rail, start: "top 75%", once: true }, onComplete: () => f.classList.add("in") });
+          });
+        });
+
+        /* ---------- contact card ---------- */
+        gsap.utils.toArray<HTMLElement>("[data-contact-card]").forEach((card) => {
+          gsap.fromTo(card, { y: 80, rotateX: 12, opacity: 0, transformPerspective: 1200 }, { y: 0, rotateX: 0, opacity: 1, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: card, start: "top 85%", once: true } });
+          const img = card.querySelector(".cs-photo img");
+          if (img) gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true } });
+          card.querySelectorAll(".cs-row").forEach((row, i) => gsap.from(row, { x: 30, opacity: 0, duration: 0.8, delay: 0.3 + i * 0.07, ease: "expo.out", scrollTrigger: { trigger: card, start: "top 85%", once: true } }));
+        });
+
         /* ---------- footer end card ---------- */
         const end = document.querySelector(".endcard-mark");
         if (end) gsap.fromTo(end, { yPercent: 40, scale: 0.85 }, { yPercent: 0, scale: 1, ease: "none", scrollTrigger: { trigger: end, start: "top bottom", end: "bottom bottom", scrub: true } });

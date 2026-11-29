@@ -9,7 +9,8 @@ import { Manifesto } from "@/components/Manifesto";
 import { AboutMe } from "@/components/AboutMe";
 import { TweakPipeline } from "@/components/TweakPipeline";
 import { AgentStack } from "@/components/AgentStack";
-import { ContactOptions } from "@/components/ContactOptions";
+import { ContactStudio } from "@/components/ContactStudio";
+import { PhotoStrip } from "@/components/PhotoStrip";
 import { ScrollWords } from "@/components/ScrollWords";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -99,6 +100,8 @@ export default function Home() {
       </div>
 
       <AboutMe />
+
+      <PhotoStrip />
 
       <Manifesto />
 
@@ -255,27 +258,27 @@ export default function Home() {
       </section>
 
       {/* ---------------- Contact ---------------- */}
-      <section aria-labelledby="contact" className="relative overflow-hidden border-t border-line py-24 sm:py-32">
+      <section aria-labelledby="contact" className="contact-section border-t border-line py-24 sm:py-32">
         <div
           className="pointer-events-none absolute -bottom-48 left-[-10%] h-[30rem] w-[30rem] rounded-full blur-[120px]"
           style={{ background: "var(--glow)" }}
           aria-hidden="true"
         />
-        <div className="container-x relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          <div>
+        <div className="container-x relative">
+          <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <SectionHead id="contact" title="Let's build something that works">
-              Have an idea for an agent, an automation or a product? Tell me what you want to build. WhatsApp is the
-              fastest way to reach me.
+              Pick what you want to build, add a line if you like, and send it straight to my WhatsApp or inbox. Every
+              way to reach me is on the card.
             </SectionHead>
             <Link
               href="/work/ownpay/"
-              className="mt-10 inline-flex items-center gap-2 text-[0.95rem] text-text-2 underline decoration-line-2 underline-offset-4 hover:text-text"
+              className="inline-flex items-center gap-2 text-[0.95rem] text-text-2 underline decoration-line-2 underline-offset-4 hover:text-text"
             >
               See OWNPAY, a product I&apos;m taking to real shops
               <ArrowUpRight size={15} />
             </Link>
           </div>
-          <ContactOptions />
+          <ContactStudio />
         </div>
       </section>
     </>
