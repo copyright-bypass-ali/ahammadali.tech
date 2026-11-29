@@ -31,8 +31,9 @@ export function AboutMe() {
             <span className="node" aria-hidden="true" />
           </h2>
 
-          <div className="about-portrait mt-12" data-portrait>
-            <svg className="about-rings" viewBox="0 0 400 400" aria-hidden="true">
+          <div className="about-portrait mt-16" data-portrait>
+            <div className="about-glow" aria-hidden="true" />
+            <svg className="about-rings" data-depth="rings" viewBox="0 0 400 400" aria-hidden="true">
               <circle cx="200" cy="200" r="190" className="ring ring-a" />
               <circle cx="200" cy="200" r="160" className="ring ring-b" />
               <circle cx="200" cy="200" r="132" className="ring ring-c" />
@@ -42,19 +43,16 @@ export function AboutMe() {
                 ))}
               </g>
             </svg>
-            <div className="about-photo">
+            <div className="about-figure" data-depth="figure">
               <Image
-                src={site.photo}
+                src="/ahammad-ali-cutout.webp"
                 alt="Ahammad Ali (aLi), independent developer and AI automation engineer from Bangladesh"
-                width={260}
-                height={260}
-                className="h-full w-full object-cover"
+                width={810}
+                height={1002}
+                sizes="(min-width: 1024px) 28rem, 90vw"
+                className="h-full w-full object-contain object-bottom"
               />
               <span className="about-scan" aria-hidden="true" />
-              <span className="corner tl" aria-hidden="true" />
-              <span className="corner tr" aria-hidden="true" />
-              <span className="corner bl" aria-hidden="true" />
-              <span className="corner br" aria-hidden="true" />
             </div>
             <div className="orbit" aria-hidden="true">
               {["aLi", "Ali Bhai", "Ahammad Ali"].map((n, i) => (

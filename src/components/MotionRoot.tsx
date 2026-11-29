@@ -50,6 +50,7 @@ export function MotionRoot() {
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
 
+      const portraitOffs: Array<() => void> = [];
       const ctx = gsap.context(() => {
         const mm = gsap.matchMedia();
 
@@ -258,8 +259,39 @@ export function MotionRoot() {
           gsap.fromTo(el, { rotateX: 24, scale: 0.86, opacity: 0.2, transformPerspective: 1400, transformOrigin: "50% 100%" }, { rotateX: 0, scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 35%", scrub: true } });
         });
         gsap.utils.toArray<HTMLElement>("[data-portrait]").forEach((el) => {
-          gsap.fromTo(el, { scale: 0.7, rotate: -25, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "center 60%", scrub: true } });
+          const rings = el.querySelector('[data-depth="rings"]');
+          const fig = el.querySelector('[data-depth="figure"]');
+          const glow = el.querySelector(".about-glow");
+          const st = { trigger: el, start: "top bottom", end: "center 55%", scrub: true };
+          if (rings) gsap.fromTo(rings, { scale: 0.6, rotate: -90, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, ease: "none", scrollTrigger: st });
+          if (glow) gsap.fromTo(glow, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, ease: "none", scrollTrigger: st });
+          if (fig) {
+            gsap.fromTo(fig, { yPercent: 22, opacity: 0 }, { yPercent: 0, opacity: 1, ease: "none", scrollTrigger: st });
+            // after it lands, the figure drifts a little faster than the rings: depth
+            gsap.to(fig, { y: -40, ease: "none", scrollTrigger: { trigger: el, start: "center 55%", end: "bottom top", scrub: true } });
+          }
+          // pointer depth: figure and rings slide in opposite directions
+          if (window.matchMedia("(pointer: fine)").matches && fig && rings) {
+            const fx = gsap.quickTo(fig, "x", { duration: 0.8, ease: "power3" });
+            const rx = gsap.quickTo(rings, "x", { duration: 0.8, ease: "power3" });
+            const ry = gsap.quickTo(rings, "y", { duration: 0.8, ease: "power3" });
+            const onMove = (e: PointerEvent) => {
+              const r = el.getBoundingClientRect();
+              if (r.bottom < 0 || r.top > window.innerHeight) return;
+              const nx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+              const ny = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+              fx(nx * 26);
+              rx(nx * -18);
+              ry(ny * -14);
+            };
+            window.addEventListener("pointermove", onMove);
+            portraitOffs.push(() => window.removeEventListener("pointermove", onMove));
+          }
         });
+
+        /* ---------- hero cut-out: depth on scroll ---------- */
+        const heroFig = document.querySelector("[data-hero-figure] img");
+        if (heroFig && hero) gsap.to(heroFig, { yPercent: -10, scale: 1.06, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
 
         /* ---------- footer end card ---------- */
         const end = document.querySelector(".endcard-mark");
@@ -328,6 +360,7 @@ export function MotionRoot() {
 
       cleanup = () => {
         offs.forEach((f) => f());
+        portraitOffs.forEach((f) => f());
         ctx.revert();
         gsap.ticker.remove(tick);
         lenis.destroy();

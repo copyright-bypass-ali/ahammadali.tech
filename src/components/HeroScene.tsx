@@ -207,7 +207,7 @@ function start(THREE: Three, host: HTMLDivElement) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const wide = w >= 1024;
-    world.position.set(wide ? 2.6 : 0.6, wide ? 0.1 : 2.5, 0);
+    world.position.set(wide ? 2.9 : 0.6, wide ? 0.9 : 2.5, 0);
     const s = wide ? 1 : w < 480 ? 0.62 : 0.8;
     world.scale.setScalar(s);
   };
