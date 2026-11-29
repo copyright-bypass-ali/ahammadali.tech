@@ -22,7 +22,14 @@ import { useEffect } from "react";
  */
 export function MotionRoot() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // freeze looping SVG graphics on their finished frame
+      document.querySelectorAll<SVGSVGElement>("svg").forEach((svg) => {
+        svg.pauseAnimations?.();
+        svg.setCurrentTime?.(18.5);
+      });
+      return;
+    }
     let cleanup = () => {};
     let cancelled = false;
 
@@ -179,12 +186,79 @@ export function MotionRoot() {
         document.querySelectorAll<SVGElement>("[data-draw]").forEach((svg) => {
           const paths = svg.querySelectorAll<SVGPathElement>("path, line, polyline");
           paths.forEach((p) => p.setAttribute("pathLength", "1"));
-          gsap.fromTo(paths, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", stagger: 0.1, scrollTrigger: { trigger: svg, start: "top 80%", end: "bottom 50%", scrub: true } });
+          gsap.fromTo(paths, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut", stagger: 0.08, scrollTrigger: { trigger: svg.closest("svg") ?? svg, start: "top 80%", once: true } });
         });
 
         /* ---------- big quote parallax ---------- */
         gsap.utils.toArray<HTMLElement>("[data-float]").forEach((el) => {
           gsap.fromTo(el, { yPercent: Number(el.dataset.float) || 20 }, { yPercent: -(Number(el.dataset.float) || 20), ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+        });
+
+        /* ---------- page scroll progress ---------- */
+        const bar = document.createElement("div");
+        bar.className = "scroll-progress";
+        bar.setAttribute("aria-hidden", "true");
+        document.body.appendChild(bar);
+        gsap.to(bar, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
+
+        /* ---------- giant drifting words ---------- */
+        gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((el) => {
+          const d = Number(el.dataset.drift) || -15;
+          gsap.fromTo(el, { xPercent: 0 }, { xPercent: d, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
+        });
+
+        /* ---------- marker highlights ---------- */
+        gsap.utils.toArray<HTMLElement>("[data-marks]").forEach((el) => {
+          ScrollTrigger.create({ trigger: el, start: "top 75%", once: true, onEnter: () => el.classList.add("in") });
+        });
+
+        /* ---------- values that decode into place ---------- */
+        gsap.utils.toArray<HTMLElement>("[data-scramble]").forEach((el, i) => {
+          const final = el.textContent ?? "";
+          el.setAttribute("aria-label", final);
+          ScrollTrigger.create({
+            trigger: el,
+            start: "top 90%",
+            once: true,
+            onEnter: () => scramble(el, final, 0.25 + (i % 6) * 0.12),
+          });
+        });
+
+        /* ---------- inner rises for gridded lists ---------- */
+        document.querySelectorAll<HTMLElement>("[data-rise-inner]").forEach((list) => {
+          Array.from(list.children).forEach((li, i) => {
+            const parts = Array.from(li.children);
+            gsap.from(parts, {
+              y: 40,
+              opacity: 0,
+              duration: 0.9,
+              ease: "expo.out",
+              stagger: 0.07,
+              delay: (i % 3) * 0.1,
+              scrollTrigger: { trigger: li, start: "top 90%", once: true },
+            });
+          });
+        });
+        document.querySelectorAll<HTMLElement>("[data-rise-deep]").forEach((wrap) => {
+          const groups = wrap.firstElementChild ? Array.from(wrap.firstElementChild.children) : [];
+          groups.forEach((g) => {
+            gsap.from(g.querySelectorAll("li, p, h3"), {
+              y: 26,
+              opacity: 0,
+              duration: 0.8,
+              ease: "expo.out",
+              stagger: 0.025,
+              scrollTrigger: { trigger: g, start: "top 88%", once: true },
+            });
+          });
+        });
+
+        /* ---------- big graphics arrive in perspective ---------- */
+        gsap.utils.toArray<HTMLElement>("[data-pipeline]").forEach((el) => {
+          gsap.fromTo(el, { rotateX: 24, scale: 0.86, opacity: 0.2, transformPerspective: 1400, transformOrigin: "50% 100%" }, { rotateX: 0, scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 35%", scrub: true } });
+        });
+        gsap.utils.toArray<HTMLElement>("[data-portrait]").forEach((el) => {
+          gsap.fromTo(el, { scale: 0.7, rotate: -25, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "center 60%", scrub: true } });
         });
 
         /* ---------- footer end card ---------- */
@@ -267,6 +341,23 @@ export function MotionRoot() {
     };
   }, []);
   return null;
+}
+
+/** Decodes a value into place through random glyphs. */
+function scramble(el: HTMLElement, final: string, delay: number) {
+  const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+/<>";
+  const start = performance.now() + delay * 1000;
+  const dur = 700;
+  const step = (now: number) => {
+    const t = Math.max(0, Math.min(1, (now - start) / dur));
+    const shown = Math.floor(t * final.length);
+    let out = final.slice(0, shown);
+    for (let i = shown; i < final.length; i++) out += final[i] === " " ? " " : glyphs[(Math.random() * glyphs.length) | 0];
+    el.textContent = out;
+    if (t < 1) requestAnimationFrame(step);
+    else el.textContent = final;
+  };
+  requestAnimationFrame(step);
 }
 
 /** Wraps each letter of an element's text in spans (words kept together), keeping child elements. */

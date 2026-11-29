@@ -1,3 +1,4 @@
+import { TweakPipeline } from "@/components/TweakPipeline";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -129,16 +130,21 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </section>
         </div>
 
+        {p.slug === "tweak" && (
+          <section aria-label="Tweak production loop, animated" className="border-t border-line py-16">
+            <TweakPipeline id="case-tp" />
+          </section>
+        )}
         <section aria-labelledby="flow" className="border-t border-line py-16">
           <h2 id="flow" className="t-h3 text-2xl text-text">
             {p.flow.title}
           </h2>
-          <ol className="mt-8 grid gap-3 md:grid-flow-col md:auto-cols-fr">
+          <ol className={`mt-8 grid gap-3 ${p.flow.steps.length > 6 ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-flow-col md:auto-cols-fr"}`}>
             {p.flow.steps.map((s, i) => (
               <li key={s.label} className="relative rounded-xl border border-line bg-panel p-5">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[0.75rem] text-accent-2">{String(i + 1).padStart(2, "0")}</span>
-                  {i < p.flow.steps.length - 1 && <ArrowRight size={15} className="hidden text-text-3 md:block" aria-hidden="true" />}
+                  {i < p.flow.steps.length - 1 && p.flow.steps.length <= 6 && <ArrowRight size={15} className="hidden text-text-3 md:block" aria-hidden="true" />}
                 </div>
                 <h3 className="t-h3 mt-4 text-[1.1rem] text-text">{s.label}</h3>
                 <p className="mt-2 text-[0.92rem] leading-6 text-text-2">{s.detail}</p>

@@ -1,13 +1,13 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, Plus } from "lucide-react";
-import { site } from "@/data/site";
 import { services, faqs } from "@/data/services";
 import { Hero } from "@/components/Hero";
 import { HeroMesh } from "@/components/HeroMesh";
 import { SkillMap } from "@/components/SkillMap";
 import { ProjectReel } from "@/components/ProjectReel";
 import { Manifesto } from "@/components/Manifesto";
+import { AboutMe } from "@/components/AboutMe";
+import { TweakPipeline } from "@/components/TweakPipeline";
 import { AgentStack } from "@/components/AgentStack";
 import { ContactOptions } from "@/components/ContactOptions";
 import { ScrollWords } from "@/components/ScrollWords";
@@ -98,60 +98,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ---------------- About ---------------- */}
-      <section aria-labelledby="about" className="py-24 sm:py-32">
-        <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <div>
-            <SectionHead id="about" title="About me" />
-            <div className="mt-10 flex items-center gap-5">
-              <div className="overflow-hidden rounded-2xl border border-line-2" data-parallax="0.04">
-                <Image
-                  src={site.photo}
-                  alt="Ahammad Ali (aLi), independent developer and AI automation engineer from Bangladesh"
-                  width={128}
-                  height={128}
-                  className="h-32 w-32 object-cover"
-                />
-              </div>
-              <dl className="grid gap-2 text-[0.92rem]">
-                <div className="flex gap-2">
-                  <dt className="text-text-3">Name</dt>
-                  <dd className="text-text">Ahammad Ali</dd>
-                </div>
-                <div className="flex gap-2">
-                  <dt className="text-text-3">Known as</dt>
-                  <dd className="text-text">aLi, Ali Bhai</dd>
-                </div>
-                <div className="flex gap-2">
-                  <dt className="text-text-3">Based in</dt>
-                  <dd className="text-text">{site.location}</dd>
-                </div>
-                <div className="flex gap-2">
-                  <dt className="text-text-3">Works as</dt>
-                  <dd className="text-text">Independent technology builder</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-
-          <div className="space-y-5 text-[1.08rem] leading-8 text-text-2">
-            <p className="text-text">
-              I&apos;m Ahammad Ali, an independent developer and technology enthusiast from Bangladesh. Most people call
-              me aLi, or Ali Bhai. I build software, intelligent AI agents, automation systems, and creative digital
-              products.
-            </p>
-            <p>
-              My work sits at the intersection of software engineering, artificial intelligence, automation, and creative
-              technology. I&apos;m particularly interested in building systems where multiple AI agents can collaborate,
-              understand context, execute complex tasks, and work together as an intelligent digital team.
-            </p>
-            <p>
-              I don&apos;t just experiment with AI tools. I explore how to connect them, extend them, and turn them into
-              practical products.
-            </p>
-          </div>
-        </div>
-      </section>
+      <AboutMe />
 
       <Manifesto />
 
@@ -163,7 +110,7 @@ export default function Home() {
             the small squares beside a tool count the projects on this site that use it. Hover or tap one to see which.
           </SectionHead>
           <div className="mt-12">
-            <SkillMap />
+            <div data-rise-deep><SkillMap /></div>
           </div>
         </div>
       </section>
@@ -178,6 +125,28 @@ export default function Home() {
         </div>
         <div className="mt-10">
           <ProjectReel />
+        </div>
+      </section>
+
+      {/* ---------------- Tweak spotlight ---------------- */}
+      <section aria-labelledby="tweak-spot" data-curtain className="tweak-spot relative overflow-hidden border-t border-line bg-bg-2 py-24 sm:py-32">
+        <div className="container-x">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div className="max-w-3xl">
+              <p className="font-mono text-[0.78rem] uppercase tracking-[0.08em] text-accent">Largest project · in development</p>
+              <SectionHead id="tweak-spot" title="Inside Tweak">
+                A faceless YouTube studio run by a team of AI agents. One orchestrator calls eight specialists in turn, every
+                result lands in a ready-to-publish folder, and the owner reviews and uploads each video by hand.
+              </SectionHead>
+            </div>
+            <Link href="/work/tweak/" className="btn btn-ghost self-start lg:self-end" data-cursor="Open">
+              Read the Tweak case study
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+          <div className="mt-14" data-pipeline>
+            <TweakPipeline id="home-tp" />
+          </div>
         </div>
       </section>
 
@@ -205,7 +174,7 @@ export default function Home() {
       <section aria-labelledby="philosophy" className="border-t border-line py-24 sm:py-32">
         <div className="container-x">
           <SectionHead id="philosophy" title="I Build Systems, Not Just Software" />
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3" data-rise-inner>
             {principles.map((p, i) => (
               <li key={p.title} className="bg-bg p-6 sm:p-7">
                 <span className="font-mono text-[0.78rem] text-accent">{String(i + 1).padStart(2, "0")}</span>
@@ -231,7 +200,7 @@ export default function Home() {
           <SectionHead id="services" title="What I can build for you">
             If you need an AI agent, an automation or a product built, these are the kinds of work I take on.
           </SectionHead>
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3" data-rise-inner>
             {services.map((s) => (
               <li key={s.title} className="group bg-bg-2 p-6 transition-colors hover:bg-panel sm:p-7">
                 <span className="block h-2 w-2 rounded-[2px] bg-accent transition-transform duration-500 group-hover:scale-150" aria-hidden="true" />
